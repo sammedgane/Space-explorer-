@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Explorer</title>
+
+  <style>
+    /* ---------- BASIC RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1b3358 0, #050816 45%, #000 100%);
+      color: #f9fafb;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050816;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4b5563;
+      border-radius: 999px;
+    }
+
+    /* ---------- HEADER / NAVBAR ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.85),
+        rgba(15, 23, 42, 0.9)
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fbbf24, #f97316, #b91c1c);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      opacity: 0.85;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #38bdf8;
+      opacity: 1;
+    }
+
+    /* ---------- LAYOUT ---------- */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    section {
+      padding: 3rem 0 1.5rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.8fr);
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      font-weight: 800;
+      animation: fadeInUp 0.7s ease-out;
+    }
+
+    .highlight {
+      background: linear-gradient(to right, #38bdf8, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      animation: fadeInUp 0.9s ease-out;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+      color: #f9fafb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: linear-gradient(to right, #0ea5e9, #6366f1);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+      border-color: #38bdf8;
+    }
+
+    .btn span {
+      font-size: 1rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at 20% 0, #22d3ee, transparent 55%),
+        radial-gradient(circle at 80% 100%, #f97316, transparent 55%),
+        radial-gradient(circle at 10% 100%, #4f46e5, transparent 45%),
+        #020617;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 0 35px rgba(15, 23, 42, 0.9);
+      animation: floatSlow 6s ease-in-out infinite alternate;
+    }
+
+    .orbit {
+      position: absolute;
+      inset: 14%;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+    }
+
+    .orbit:nth-child(2) {
+      inset: 26%;
+    }
+
+    .orbit:nth-child(3) {
+      inset: 38%;
+    }
+
+    .planet-main {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fef3c7, #f97316, #7c2d12);
+      top: 55%;
+      left: 18%;
+      transform: translateY(-50%);
+      box-shadow: 0 0 40px rgba(248, 250, 252, 0.3);
+      animation: spinSlow 20s linear infinite;
+    }
+
+    .planet-ring {
+      position: absolute;
+      width: 160px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid rgba(248, 250, 252, 0.4);
+      top: 50%;
+      left: 12%;
+      transform: translateY(-50%) rotate(-18deg);
+      opacity: 0.9;
+    }
+
+    .small-planet {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #bae6fd, #1d4ed8);
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.8);
+      animation: floatSmall 5s ease-in-out infinite alternate;
+    }
+
+    .small-planet.p1 {
+      top: 14%;
+      right: 22%;
+    }
+
+    .small-planet.p2 {
+      bottom: 16%;
+      right: 18%;
+      width: 22px;
+      height: 22px;
+      background: radial-gradient(circle at 30% 30%, #f9a8d4, #db2777);
+      animation-delay: 1s;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#e5e7eb 1px, transparent 0);
+      background-size: 18px 18px;
+      opacity: 0.55;
+      mix-blend-mode: screen;
+    }
+
+    .hero-label {
+      position: absolute;
+      right: 10%;
+      top: 18%;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-label-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+    }
+
+    /* ---------- PLANET GRID ---------- */
+    .planet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .planet-card {
+      position: relative;
+      padding: 1rem;
+      border-radius: 1rem;
+      background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(30, 64, 175, 0.85)
+      );
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 0 18px rgba(15, 23, 42, 0.7);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        border-color 0.15s ease;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .planet-card:nth-child(2) { animation-delay: 0.05s; }
+    .planet-card:nth-child(3) { animation-delay: 0.1s; }
+    .planet-card:nth-child(4) { animation-delay: 0.15s; }
+    .planet-card:nth-child(5) { animation-delay: 0.2s; }
+    .planet-card:nth-child(6) { animation-delay: 0.25s; }
+    .planet-card:nth-child(7) { animation-delay: 0.3s; }
+    .planet-card:nth-child(8) { animation-delay: 0.35s; }
+
+    .planet-card:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+      border-color: rgba(59, 130, 246, 0.9);
+    }
+
+    .planet-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 10% 0, rgba(248, 250, 252, 0.1), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .planet-name {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    .planet-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #bfdbfe;
+      margin-bottom: 0.7rem;
+    }
+
+    .planet-info {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      margin-bottom: 0.5rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    .chip {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(191, 219, 254, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* ---------- MOONS SECTION ---------- */
+    .moon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .moon-card {
+      padding: 1rem;
+      border-radius: 1rem;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 0 18px rgba(15, 23, 42, 0.7);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .moon-card:nth-child(2) { animation-delay: 0.07s; }
+    .moon-card:nth-child(3) { animation-delay: 0.14s; }
+    .moon-card:nth-child(4) { animation-delay: 0.21s; }
+    .moon-card:nth-child(5) { animation-delay: 0.28s; }
+    .moon-card:nth-child(6) { animation-delay: 0.35s; }
+
+    .moon-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 10% 0, rgba(248, 250, 252, 0.08), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .moon-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .moon-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #e5e7eb, #9ca3af, #111827);
+      box-shadow: 0 0 10px rgba(148, 163, 184, 0.9);
+      animation: floatSmall 4s ease-in-out infinite alternate;
+    }
+
+    .moon-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .moon-planet {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .moon-info {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      margin-bottom: 0.4rem;
+    }
+
+    .moon-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.2rem;
+    }
+
+    .moon-tag {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    /* ---------- FACTS ---------- */
+    .facts-list {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .fact {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .fact-icon {
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+    }
+
+    .fact-text span {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .fact-text small {
+      color: #9ca3af;
+      font-size: 0.78rem;
+    }
+
+    /* ---------- MODAL (3D PLANET + MOON VIEW) ---------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.98), rgba(0, 0, 0, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      background: radial-gradient(circle at top left, #0b1120, #020617);
+      border-radius: 1.25rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 0 35px rgba(15, 23, 42, 0.9);
+      padding: 1.5rem 1.5rem 1.75rem;
+      transform: translateY(12px) scale(0.97);
+      opacity: 0;
+    }
+
+    .modal-overlay.active .modal {
+      animation: popIn 0.25s ease-out forwards;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.75rem;
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: #f9fafb;
+    }
+
+    .modal-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .planet-3d-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+
+    .planet-3d {
+      width: 190px;
+      height: 190px;
+      border-radius: 999px;
+      box-shadow:
+        0 0 38px rgba(148, 163, 184, 0.4),
+        -18px -18px 50px rgba(248, 250, 252, 0.12) inset,
+        18px 18px 50px rgba(15, 23, 42, 0.85) inset;
+      position: relative;
+      overflow: hidden;
+      background-size: 220% 100%;
+      background-position: 0 50%;
+      animation: spin 18s linear infinite, floatSlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes spin {
+      from {
+        background-position: 0 50%;
+      }
+      to {
+        background-position: -220% 50%;
+      }
+    }
+
+    @keyframes spinSlow {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to   { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    @keyframes floatSlow {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-10px); }
+    }
+
+    @keyframes floatSmall {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-6px); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Different looks per planet */
+    .planet-3d.mercury {
+      background-image: linear-gradient(
+        to right,
+        #4b5563,
+        #9ca3af,
+        #111827,
+        #6b7280
+      );
+    }
+
+    .planet-3d.venus {
+      background-image: linear-gradient(
+        to right,
+        #fbbf24,
+        #f97316,
+        #ea580c,
+        #78350f
+      );
+    }
+
+    .planet-3d.earth {
+      background-image: linear-gradient(
+        to right,
+        #0ea5e9,
+        #22c55e,
+        #0f766e,
+        #1d4ed8
+      );
+    }
+
+    .planet-3d.mars {
+      background-image: linear-gradient(
+        to right,
+        #f97316,
+        #b91c1c,
+        #7f1d1d,
+        #f97316
+      );
+    }
+
+    .planet-3d.jupiter {
+      background-image: linear-gradient(
+        to right,
+        #f5f5f4,
+        #d4a373,
+        #78350f,
+        #e7e5e4
+      );
+    }
+
+    .planet-3d.saturn {
+      background-image: linear-gradient(
+        to right,
+        #e7e5e4,
+        #facc15,
+        #eab308,
+        #a16207
+      );
+    }
+
+    .planet-3d.uranus {
+      background-image: linear-gradient(
+        to right,
+        #a5f3fc,
+        #22d3ee,
+        #0891b2,
+        #a5f3fc
+      );
+    }
+
+    .planet-3d.neptune {
+      background-image: linear-gradient(
+        to right,
+        #1d4ed8,
+        #1e40af,
+        #0f172a,
+        #1d4ed8
+      );
+    }
+
+    .planet-details-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .planet-details-tagline {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #93c5fd;
+      margin-bottom: 0.75rem;
+    }
+
+    .planet-details-description {
+      font-size: 0.88rem;
+      color: #e5e7eb;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-facts {
+      list-style: none;
+      font-size: 0.82rem;
+      color: #cbd5f5;
+      display: grid;
+      gap: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    .modal-facts li::before {
+      content: "• ";
+      color: #38bdf8;
+    }
+
+    .modal-header-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ---------- EARTH MOON BLOCK INSIDE MODAL ---------- */
+    .moon-details {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(148, 163, 184, 0.5);
+      display: none;
+    }
+
+    .moon-details.active {
+      display: block;
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    .moon-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+    }
+
+    .moon-layout {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .moon-sphere {
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #f9fafb, #9ca3af, #111827);
+      box-shadow:
+        0 0 18px rgba(148, 163, 184, 0.8),
+        0 0 28px rgba(148, 163, 184, 0.5);
+      animation: spin 14s linear infinite, floatSmall 4s ease-in-out infinite alternate;
+    }
+
+    .moon-text-block {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .moon-description {
+      margin-bottom: 0.35rem;
+    }
+
+    .moon-facts {
+      list-style: none;
+      display: grid;
+      gap: 0.2rem;
+      font-size: 0.78rem;
+      color: #cbd5f5;
+    }
+
+    .moon-facts li::before {
+      content: "– ";
+      color: #38bdf8;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      padding: 1.5rem 0 2rem;
+    }
+
+    footer span {
+      color: #38bdf8;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      main {
+        padding-inline: 1rem;
+      }
+
+      .planet-grid,
+      .moon-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+
+      .modal-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .planet-3d {
+        width: 160px;
+        height: 160px;
+      }
+
+      .moon-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ---------- HEADER ---------- -->
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <div class="logo-dot"></div>
+        <span>Space Explorer</span>
+      </div>
+      <div class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#planets">Planets</a>
+        <a href="#moons">Moons</a>
+        <a href="#facts">Facts</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ---------- MAIN ---------- -->
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero">
+      <div class="hero">
+        <div>
+          <h1 class="hero-title">
+            Travel across our
+            <span class="highlight">Solar System</span> without leaving your
+            browser.
+          </h1>
+          <p class="hero-text">
+            Space Explorer is a mini educational website that helps you learn
+            about the planets, their moons, and some
+            mind-blowing facts — all in one clean interface.
+          </p>
+          <div class="hero-buttons">
+            <a href="#planets" class="btn btn-primary">
+              Start Exploring <span>🪐</span>
+            </a>
+            <a href="#moons" class="btn">
+              See Famous Moons <span>🌙</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="stars"></div>
+          <div class="orbit"></div>
+          <div class="orbit"></div>
+          <div class="orbit"></div>
+
+          <div class="planet-main"></div>
+          <div class="planet-ring"></div>
+
+          <div class="small-planet p1"></div>
+          <div class="small-planet p2"></div>
+
+          <div class="hero-label">
+            <div class="hero-label-dot"></div>
+            <span>Interactive planet viewer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANETS SECTION -->
+    <section id="planets">
+      <h2 class="section-title">Planets of Our Solar System</h2>
+      <p class="section-subtitle">
+        Click on any planet card to open a 3D-style model and see more detailed
+        information about it. Clicking on <strong>Earth</strong> also shows
+        our Moon inside the same view.
+      </p>
+
+      <div class="planet-grid">
+        <!-- Mercury -->
+        <article class="planet-card" data-planet="mercury">
+          <h3 class="planet-name">Mercury</h3>
+          <p class="planet-tag">The Swift Messenger</p>
+          <p class="planet-info">
+            Smallest and closest planet to the Sun. A year on Mercury is just
+            88 Earth days.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Rocky planet</span>
+            <span class="chip">No real atmosphere</span>
+            <span class="chip">Extreme temperatures</span>
+          </div>
+        </article>
+
+        <!-- Venus -->
+        <article class="planet-card" data-planet="venus">
+          <h3 class="planet-name">Venus</h3>
+          <p class="planet-tag">Earth’s Evil Twin</p>
+          <p class="planet-info">
+            Similar size to Earth but covered in thick clouds of acid and hotter
+            than an oven — even hotter than Mercury.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Runaway greenhouse</span>
+            <span class="chip">Thick atmosphere</span>
+            <span class="chip">Hottest planet</span>
+          </div>
+        </article>
+
+        <!-- Earth -->
+        <article class="planet-card" data-planet="earth">
+          <h3 class="planet-name">Earth</h3>
+          <p class="planet-tag">Our Home Planet</p>
+          <p class="planet-info">
+            The only known world with liquid water on the surface and life
+            everywhere — oceans, land, and even the air.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Life supporting</span>
+            <span class="chip">1 Moon</span>
+            <span class="chip">70% water</span>
+          </div>
+        </article>
+
+        <!-- Mars -->
+        <article class="planet-card" data-planet="mars">
+          <h3 class="planet-name">Mars</h3>
+          <p class="planet-tag">The Red Planet</p>
+          <p class="planet-info">
+            Famous for its red color caused by iron dust. Scientists think Mars
+            once had rivers and lakes.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Dust storms</span>
+            <span class="chip">Thin atmosphere</span>
+            <span class="chip">2 tiny moons</span>
+          </div>
+        </article>
+
+        <!-- Jupiter -->
+        <article class="planet-card" data-planet="jupiter">
+          <h3 class="planet-name">Jupiter</h3>
+          <p class="planet-tag">Gas Giant</p>
+          <p class="planet-info">
+            The largest planet. Big enough to fit more than 1,300 Earths inside
+            it, with a giant storm called the Great Red Spot.
+          </p>
+          <div class="chip-row">
+            <span class="chip">79+ moons</span>
+            <span class="chip">Powerful magnetic field</span>
+            <span class="chip">Great Red Spot</span>
+          </div>
+        </article>
+
+        <!-- Saturn -->
+        <article class="planet-card" data-planet="saturn">
+          <h3 class="planet-name">Saturn</h3>
+          <p class="planet-tag">The Ring King</p>
+          <p class="planet-info">
+            Known for its bright, beautiful rings made of ice and rock. It is
+            also a gas giant like Jupiter.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Spectacular rings</span>
+            <span class="chip">Gas giant</span>
+            <span class="chip">Many moons</span>
+          </div>
+        </article>
+
+        <!-- Uranus -->
+        <article class="planet-card" data-planet="uranus">
+          <h3 class="planet-name">Uranus</h3>
+          <p class="planet-tag">The Sideways Planet</p>
+          <p class="planet-info">
+            Uranus spins on its side, possibly because of a huge ancient
+            collision. It has a pale blue color.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Ice giant</span>
+            <span class="chip">Tilted 98°</span>
+            <span class="chip">Faint rings</span>
+          </div>
+        </article>
+
+        <!-- Neptune -->
+        <article class="planet-card" data-planet="neptune">
+          <h3 class="planet-name">Neptune</h3>
+          <p class="planet-tag">Farthest Giant</p>
+          <p class="planet-info">
+            Deep blue and very windy. Neptune is the farthest major planet from
+            the Sun, taking 165 Earth years for one orbit.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Strong winds</span>
+            <span class="chip">Ice giant</span>
+            <span class="chip">Very cold</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MOONS SECTION -->
+    <section id="moons">
+      <h2 class="section-title">Famous Moons in Our Solar System</h2>
+      <p class="section-subtitle">
+        Planets are not alone—many of them have moons orbiting around them. Here
+        are a few of the most interesting ones you can mention in your project.
+      </p>
+
+      <div class="moon-grid">
+        <article class="moon-card">
+          <div class="moon-header">
+            <div class="moon-dot"></div>
+            <div>
+              <p class="moon-name">Moon</p>
+              <p class="moon-planet">Orbits: Earth</p>
+            </div>
+          </div>
+          <p class="moon-info">
+            Our natural satellite. Its gravity causes ocean tides on Earth and
+            helps stabilize our planet’s tilt.
+          </p>
+          <div class="moon-tag-row">
+            <span class="moon-tag">Average distance: ~384,000 km</span>
+            <span class="moon-tag">Orbit: ~27.3 days</span>
+            <span class="moon-tag">Diameter: ~3,474 km</span>
+          </div>
+        </article>
+
+        <article class="moon-card">
+          <div class="moon-header">
+            <div class="moon-dot"></div>
+            <div>
+              <p class="moon-name">Phobos & Deimos</p>
+              <p class="moon-planet">Orbits: Mars</p>
+            </div>
+          </div>
+          <p class="moon-info">
+            Two tiny, potato-shaped moons that may be captured asteroids. They
+            orbit Mars very closely.
+          </p>
+          <div class="moon-tag-row">
+            <span class="moon-tag">Very small</span>
+            <span class="moon-tag">Irregular shape</span>
+            <span class="moon-tag">Likely captured</span>
+          </div>
+        </article>
+
+        <article class="moon-card">
+          <div class="moon-header">
+            <div class="moon-dot"></div>
+            <div>
+              <p class="moon-name">Europa</p>
+              <p class="moon-planet">Orbits: Jupiter</p>
+            </div>
+          </div>
+          <p class="moon-info">
+            Covered in ice with possible liquid water ocean beneath. One of the
+            best places to search for life.
+          </p>
+          <div class="moon-tag-row">
+            <span class="moon-tag">Icy surface</span>
+            <span class="moon-tag">Subsurface ocean</span>
+            <span class="moon-tag">Potential habitability</span>
+          </div>
+        </article>
+
+        <article class="moon-card">
+          <div class="moon-header">
+            <div class="moon-dot"></div>
+            <div>
+              <p class="moon-name">Ganymede</p>
+              <p class="moon-planet">Orbits: Jupiter</p>
+            </div>
+          </div>
+          <p class="moon-info">
+            The largest moon in the Solar System, even bigger than the planet
+            Mercury.
+          </p>
+          <div class="moon-tag-row">
+            <span class="moon-tag">Largest moon</span>
+            <span class="moon-tag">Own magnetic field</span>
+            <span class="moon-tag">Icy crust</span>
+          </div>
+        </article>
+
+        <article class="moon-card">
+          <div class="moon-header">
+            <div class="moon-dot"></div>
+            <div>
+              <p class="moon-name">Titan</p>
+              <p class="moon-planet">Orbits: Saturn</p>
+            </div>
+          </div>
+          <p class="moon-info">
+            Has a thick atmosphere and lakes of liquid methane and ethane on its
+            surface.
+          </p>
+          <div class="moon-tag-row">
+            <span class="moon-tag">Thick atmosphere</span>
+            <span class="moon-tag">Hydrocarbon lakes</span>
+            <span class="moon-tag">Very cold</span>
+          </div>
+        </article>
+
+        <article class="moon-card">
+          <div class="moon-header">
+            <div class="moon-dot"></div>
+            <div>
+              <p class="moon-name">Triton</p>
+              <p class="moon-planet">Orbits: Neptune</p>
+            </div>
+          </div>
+          <p class="moon-info">
+            Likely a captured object. Orbits backward (retrograde) and has
+            geysers of nitrogen.
+          </p>
+          <div class="moon-tag-row">
+            <span class="moon-tag">Retrograde orbit</span>
+            <span class="moon-tag">Active geysers</span>
+            <span class="moon-tag">Very cold world</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FACTS SECTION -->
+    <section id="facts">
+      <h2 class="section-title">Quick Space Facts</h2>
+      <p class="section-subtitle">
+        Here are some quick facts you can mention during your presentation to
+        make your project sound even cooler.
+      </p>
+
+      <div class="facts-list">
+        <div class="fact">
+          <div class="fact-icon">1</div>
+          <div class="fact-text">
+            <span>Light speed is not instant.</span>
+            <small>
+              Light from the Sun takes about 8 minutes to reach Earth. So when
+              you look at the Sun (never directly!), you're seeing it as it was
+              8 minutes ago.
+            </small>
+          </div>
+        </div>
+
+        <div class="fact">
+          <div class="fact-icon">2</div>
+          <div class="fact-text">
+            <span>Jupiter protects Earth.</span>
+            <small>
+              Because Jupiter is so massive, its gravity helps pull in or deflect
+              some comets and asteroids that could otherwise hit Earth.
+            </small>
+          </div>
+        </div>
+
+        <div class="fact">
+          <div class="fact-icon">3</div>
+          <div class="fact-text">
+            <span>Space isn’t completely empty.</span>
+            <small>
+              There are tiny particles, stray atoms, dust, and even weak
+              magnetic and radiation fields spread everywhere in space.
+            </small>
+          </div>
+        </div>
+
+        <div class="fact">
+          <div class="fact-icon">4</div>
+          <div class="fact-text">
+            <span>One day on Venus is longer than its year.</span>
+            <small>
+              Venus spins so slowly that it takes more time to rotate once on
+              its axis than to go around the Sun.
+            </small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ---------- 3D PLANET MODAL ---------- -->
+  <div class="modal-overlay" id="planetModal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close planet details">
+        &times;
+      </button>
+
+      <div class="modal-layout">
+        <div class="planet-3d-wrapper">
+          <div class="planet-3d mercury" id="planetSphere"></div>
+        </div>
+
+        <div class="planet-details">
+          <p class="modal-header-label">Planet details</p>
+          <h3 class="planet-details-title" id="modalPlanetName">Mercury</h3>
+          <p class="planet-details-tagline" id="modalPlanetTagline">
+            The Swift Messenger
+          </p>
+          <p class="planet-details-description" id="modalPlanetDescription">
+            Mercury is the smallest planet in our Solar System and orbits closest
+            to the Sun.
+          </p>
+          <ul class="modal-facts" id="modalPlanetFacts">
+            <li>Example fact 1</li>
+            <li>Example fact 2</li>
+          </ul>
+
+          <!-- EARTH'S MOON DETAILS (only visible when Earth is selected) -->
+          <div class="moon-details" id="moonDetails">
+            <p class="moon-label">Earth's Moon</p>
+            <div class="moon-layout">
+              <div class="moon-sphere"></div>
+              <div class="moon-text-block">
+                <p class="moon-description" id="moonDescription">
+                  Our Moon is the only natural satellite of Earth.
+                </p>
+                <ul class="moon-facts" id="moonFacts">
+                  <li>Average distance: ~384,000 km</li>
+                  <li>Orbit period: ~27.3 days</li>
+                  <li>Diameter: ~3,474 km</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <!-- END MOON DETAILS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- FOOTER ---------- -->
+  <footer>
+    Built for a college project • Designed by <span>Your Name</span>.
+  </footer>
+
+  <!-- ---------- JAVASCRIPT ---------- -->
+  <script>
+    // Smooth scroll (for older browsers)
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        const target = document.querySelector(this.getAttribute("href"));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // Planet data for modal
+    const planetData = {
+      mercury: {
+        name: "Mercury",
+        tagline: "The Swift Messenger",
+        description:
+          "Mercury is the closest planet to the Sun and the smallest in our Solar System. Because it orbits so close, its surface temperature changes from extremely hot to freezing cold.",
+        facts: [
+          "Average distance from Sun: ~58 million km",
+          "One Mercury year: 88 Earth days",
+          "Almost no atmosphere, so heat cannot be trapped",
+          "Heavily cratered surface similar to our Moon"
+        ]
+      },
+      venus: {
+        name: "Venus",
+        tagline: "Earth’s Evil Twin",
+        description:
+          "Venus is similar in size to Earth but covered with thick clouds of carbon dioxide and sulfuric acid. Its strong greenhouse effect makes it the hottest planet.",
+        facts: [
+          "Surface temperature: ~465°C (hotter than Mercury)",
+          "Thick atmosphere with crushing pressure",
+          "Rotates backwards compared to most planets",
+          "A day on Venus is longer than its year"
+        ]
+      },
+      earth: {
+        name: "Earth",
+        tagline: "Our Home Planet",
+        description:
+          "Earth is the only known planet with stable liquid water on the surface and a rich variety of life. Its atmosphere protects us and keeps temperatures comfortable.",
+        facts: [
+          "Average distance from Sun: ~150 million km",
+          "About 70% of the surface is covered by oceans",
+          "Only known planet with life (so far)",
+          "1 natural satellite: the Moon"
+        ],
+        moon: {
+          description:
+            "Earth's Moon helps control our ocean tides and stabilizes the tilt of Earth's axis, which makes our seasons more stable.",
+          facts: [
+            "Average distance from Earth: ~384,000 km",
+            "Orbital period around Earth: ~27.3 days",
+            "Always shows the same face due to synchronous rotation",
+            "Surface covered with craters, plains, and ancient lava seas"
+          ]
+        }
+      },
+      mars: {
+        name: "Mars",
+        tagline: "The Red Planet",
+        description:
+          "Mars gets its red color from iron-rich dust on its surface. It has huge volcanoes, deep valleys, and signs that liquid water once flowed there.",
+        facts: [
+          "Home to Olympus Mons, the tallest volcano in the Solar System",
+          "Two tiny moons: Phobos and Deimos",
+          "Very thin atmosphere, mostly carbon dioxide",
+          "Target of many robotic missions searching for past life"
+        ]
+      },
+      jupiter: {
+        name: "Jupiter",
+        tagline: "The Gas Giant",
+        description:
+          "Jupiter is the largest planet in the Solar System. Its atmosphere is made mostly of hydrogen and helium, with colorful cloud bands and a huge storm called the Great Red Spot.",
+        facts: [
+          "More than 1,300 Earths could fit inside Jupiter",
+          "Strong magnetic field and intense radiation belts",
+          "Famous moons include Io, Europa, Ganymede, and Callisto",
+          "Great Red Spot is a storm larger than Earth"
+        ]
+      },
+      saturn: {
+        name: "Saturn",
+        tagline: "The Ring King",
+        description:
+          "Saturn is known for its bright, complex ring system made of ice and rock. Like Jupiter, it is a gas giant with many interesting moons.",
+        facts: [
+          "Rings are made of countless icy particles",
+          "Titan, one of its moons, has thick atmosphere and lakes of methane",
+          "Low density: it would float in a huge bathtub of water",
+          "Second-largest planet in our Solar System"
+        ]
+      },
+      uranus: {
+        name: "Uranus",
+        tagline: "The Sideways Planet",
+        description:
+          "Uranus is an ice giant with a blue-green color because of methane in its atmosphere. It spins almost on its side, making its seasons extremely long and strange.",
+        facts: [
+          "Tilted at about 98°, rolling around the Sun on its side",
+          "Has faint rings and many moons",
+          "Very cold outer atmosphere",
+          "Discovered with a telescope in 1781"
+        ]
+      },
+      neptune: {
+        name: "Neptune",
+        tagline: "Farthest Giant",
+        description:
+          "Neptune is a deep-blue ice giant and the farthest major planet from the Sun. It has extremely strong winds and dark storm systems.",
+        facts: [
+          "Completes one orbit around the Sun in about 165 Earth years",
+          "Supersonic winds faster than 1,500 km/h",
+          "Has a large moon called Triton",
+          "Very cold and dark, getting little sunlight"
+        ]
+      }
+    };
+
+    const modalOverlay = document.getElementById("planetModal");
+    const closeModalBtn = document.getElementById("closeModal");
+    const planetSphere = document.getElementById("planetSphere");
+    const modalPlanetName = document.getElementById("modalPlanetName");
+    const modalPlanetTagline = document.getElementById("modalPlanetTagline");
+    const modalPlanetDescription = document.getElementById("modalPlanetDescription");
+    const modalPlanetFacts = document.getElementById("modalPlanetFacts");
+
+    const moonDetails = document.getElementById("moonDetails");
+    const moonDescription = document.getElementById("moonDescription");
+    const moonFacts = document.getElementById("moonFacts");
+
+    function openPlanetModal(key) {
+      const data = planetData[key];
+      if (!data) return;
+
+      // update 3D sphere class
+      planetSphere.className = "planet-3d " + key;
+
+      // update planet text content
+      modalPlanetName.textContent = data.name;
+      modalPlanetTagline.textContent = data.tagline;
+      modalPlanetDescription.textContent = data.description;
+
+      // update facts list
+      modalPlanetFacts.innerHTML = "";
+      data.facts.forEach(function (fact) {
+        const li = document.createElement("li");
+        li.textContent = fact;
+        modalPlanetFacts.appendChild(li);
+      });
+
+      // handle Earth's Moon block
+      if (key === "earth" && data.moon) {
+        moonDetails.classList.add("active");
+        moonDescription.textContent = data.moon.description;
+        moonFacts.innerHTML = "";
+        data.moon.facts.forEach(function (fact) {
+          const li = document.createElement("li");
+          li.textContent = fact;
+          moonFacts.appendChild(li);
+        });
+      } else {
+        moonDetails.classList.remove("active");
+      }
+
+      modalOverlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePlanetModal() {
+      modalOverlay.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    // Click on planet cards
+    document.querySelectorAll(".planet-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        const key = this.getAttribute("data-planet");
+        openPlanetModal(key);
+      });
+    });
+
+    // Close button
+    closeModalBtn.addEventListener("click", closePlanetModal);
+
+    // Close when clicking outside modal box
+    modalOverlay.addEventListener("click", function (e) {
+      if (e.target === modalOverlay) {
+        closePlanetModal();
+      }
+    });
+
+    // Close on ESC key
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modalOverlay.classList.contains("active")) {
+        closePlanetModal();
+      }
+    });
+  </script>
+</body>
+</html>
